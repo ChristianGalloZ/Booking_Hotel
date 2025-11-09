@@ -1,67 +1,21 @@
-import axios from 'axios';
-import React from 'react';
-import { useContext } from 'react';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { AuthContext } from '../../context/AuthContext';
-
+import React from "react";
 import "./login.css";
 
-const Login = () => {
-    const [credentials, setCredentials] = useState({
-        username: undefined,
-        password: undefined,
-    });    
+export default function Login() {
+  return (
+    <div className="login-container">
+      <div className="login-box">
+        <h2>Acceso al Sistema</h2>
+        <form>
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="usuario@hotelpro.com" />
 
-    const {user, loading, error, dispatch} = useContext(AuthContext);
+          <label>Contraseña</label>
+          <input type="password" placeholder="••••••••" />
 
-    const navigate = useNavigate();
-
-    const handleChange = (e)=>{    
-        setCredentials(prev=>({...prev, [e.target.id]: e.target.value })); //using previous value
-        //set the password = password.value //creating variable password and setting values 
-    }
-                                   
-    const handleClick = async (e) => {
-        e.preventDefault();
-        dispatch({type:"LOGIN_START"}); //updating loading state
-        try{
-            const res = await axios.post("/auth/login", credentials);
-            console.log(res.data, "type", typeof res.data);
-            dispatch({type:"LOGIN_SUCCESS", payload: res.data.details })
-            navigate("/");
-        }
-        catch(err){
-            dispatch({type:"LOGIN_FAILURE", payload:err.response.details});
-        }
-    } 
-
-    console.log("logged in");
-
-    return (
-        <div className="login">
-          <div className="lContainer">
-            <input
-              type="text"
-              placeholder="username"
-              id="username"
-              onChange={handleChange}
-              className="lInput"
-            />
-            <input
-              type="password"
-              placeholder="password"
-              id="password"
-              onChange={handleChange}
-              className="lInput"
-            />
-            <button disabled={loading} onClick={handleClick} className="lButton">
-              Login 
-            </button>
-            {error && <span>{error.message}</span>}
-          </div>
-        </div>
-      );
-    };
-
-export default Login;
+          <button type="submit">Iniciar sesión</button>
+        </form>
+      </div>
+    </div>
+  );
+}

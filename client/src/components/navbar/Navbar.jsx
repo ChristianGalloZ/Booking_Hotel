@@ -1,39 +1,15 @@
-import "./navbar.css";
-import { Link } from "react-router-dom";
-import { useContext } from "react";
-import { AuthContext } from "../../context/AuthContext";
-import { SearchContext } from "../../context/SearchContext";
-import { useState } from "react";
-  
+import React from "react";
+import { FaUserCircle } from "react-icons/fa";
+import "./Navbar.css";
 
-
-const Navbar = () => {
-
-  const {user} = useContext(AuthContext);
-
-
-  console.log("Navbar",user);
-
+export default function Navbar() {
   return (
     <div className="navbar">
-      <div className="navContainer">
-        <Link to="/" style={{color:"inherit", textDecoration:"none"}}>
-        <span className="logo">lamabooking</span>
-        </Link>   {/* if there is user show his username otherwise show this div.  */}
-        {user ? user.username : (
-          <div className="navItems">
-            <button className="navButton">Register</button>
-            <button className="navButton">Login</button>
-          </div>
-        )}
+      <h2>Panel de Administración Hotelera</h2>
+      <div className="user-info">
+        <FaUserCircle size={28} />
+        <span>Administrador</span>
       </div>
     </div>
-  )
+  );
 }
-
-export default Navbar
-
-// {user ? (<span>{user.username}</span> ): (<div className="navItems">    
-// <button className="navButton">Register</button>
-// <button className="navButton">Login</button>
-// </div>)}
