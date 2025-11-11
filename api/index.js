@@ -18,16 +18,21 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 
 const app = express();
+dotenv.config();
 
 const connect = async () => {
-
-    try {
-        // await mongoose.connect(process.env.MONGO);
-        await mongoose.connect("mongodb://localhost:27017/Booking");
-    } catch (error) {
-        throw error;
-    }
+  try {
+    await mongoose.connect(process.env.MONGO, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
+    console.log("✅ MongoDB Atlas connected!");
+  } catch (error) {
+    console.error("❌ MongoDB connection error:", error);
+    throw error;
+  }
 };
+
     
 
 mongoose.connection.on("disconnected", ()=>{
